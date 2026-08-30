@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-earth-50 text-earth-900 font-body antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-field-800 px-5 py-3 text-base font-semibold text-white shadow-ticket transition hover:bg-field-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-field-600 disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border-2 border-field-800 bg-white px-5 py-3 text-base font-semibold text-field-800 transition hover:bg-field-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-field-600 disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-wheat {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-wheat-400 px-5 py-3 text-base font-semibold text-earth-900 shadow-ticket transition hover:bg-wheat-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wheat-600 disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .input-field {
+    @apply w-full rounded-lg border border-field-200 bg-white px-4 py-3 text-base text-earth-900 placeholder:text-earth-900/40 focus:border-field-500 focus:outline-none focus:ring-2 focus:ring-field-200;
+  }
+  .card {
+    @apply rounded-2xl border border-field-100 bg-white p-6 shadow-sm;
+  }
+  .label-eyebrow {
+    @apply text-xs font-bold uppercase tracking-widest text-field-600;
+  }
+
+  /* Ticket signature element: dashed perforation edge used for token cards */
+  .ticket {
+    @apply relative rounded-2xl bg-white shadow-ticket;
+    background-image: radial-gradient(circle, #f4f7f2 6px, transparent 6.5px);
+    background-position: -6px -6px, -6px calc(100% + 6px);
+    background-repeat: repeat-x;
+    background-size: 24px 12px;
+  }
+  .ticket-perforation {
+    @apply border-t-2 border-dashed border-field-200;
+  }
+}
