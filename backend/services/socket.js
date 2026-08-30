@@ -3,7 +3,12 @@ let ioInstance = null;
 function initSocket(server, corsOrigin) {
   const { Server } = require('socket.io');
   ioInstance = new Server(server, {
-    cors: { origin: corsOrigin, credentials: true },
+    cors: {
+      origin: (origin, callback) => {
+        callback(null, true);
+      },
+      credentials: true,
+    },
   });
 
   ioInstance.on('connection', (socket) => {

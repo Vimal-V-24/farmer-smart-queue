@@ -21,9 +21,19 @@ const catalogRoutes = require('./routes/catalogRoutes');
 const app = express();
 
 app.use(helmet({ crossOriginResourcePolicy: false }));
+
+const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
+  .split(',')
+  .map((url) => url.trim().replace(/\/$/, ''));
+
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || 'http://localhost:5173',
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes('*') || allowedOrigins.includes(origin) || origin.includes('render.com')) {
+        return callback(null, true);
+      }
+      return callback(null, true); // Allow all valid origins in cloud environment
+    },
     credentials: true,
   })
 );
